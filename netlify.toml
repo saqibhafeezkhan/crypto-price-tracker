@@ -1,10 +1,10 @@
 [build]
-command = "npm run build"
+command = "bun run build"
 functions = "netlify/functions"
 publish = "dist"
 
 [dev]
-command = "npm run dev"
+command = "bun run dev"
 port = 5173
 
 [context.production.environment]

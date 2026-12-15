@@ -3,7 +3,7 @@
 // scheduled job (see .github/workflows/defi-fundamentals.yml) and writes static
 // JSON, so the browser never calls DefiLlama for a page view.
 //
-// Refresh: `npm run refresh:defi`
+// Refresh: `bun run refresh:defi`
 // Output:  public/data/defi/summary.json
 //          public/data/defi/chains/<chainId>.json
 //

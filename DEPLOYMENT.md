@@ -3,7 +3,7 @@
 This guide covers deployment options for the Crypto Price Tracker application.
 
 > **ℹ️ Static hosting is enough.** The app fetches market data straight from the browser
-> and caches it for four hours in `localStorage`, so `npm run build` plus any static
+> and caches it for four hours in `localStorage`, so `bun run build` plus any static
 > host (Vercel, Netlify, GitHub Pages) works — no Node process to run. Set
 > `VITE_COINGECKO_API_KEY` and, optionally, `VITE_COINMARKETCAP_API_KEY` in the host's
 > environment; those values are compiled into the bundle, so treat them as public.
@@ -11,8 +11,8 @@ This guide covers deployment options for the Crypto Price Tracker application.
 ## 🔐 Pre-Deployment Checklist
 
 - [ ] Environment variables are set up correctly
-- [ ] Code passes linting: `npm run lint`
-- [ ] Application builds successfully: `npm run build`
+- [ ] Code passes linting: `bun run lint`
+- [ ] Application builds successfully: `bun run build`
 - [ ] No console errors in development
 - [ ] All features tested locally
 - [ ] README.md is complete and accurate
@@ -63,7 +63,7 @@ Vercel is the creator of Next.js and provides excellent support for Vite applica
    - Select your repository
 
 3. **Configure build settings**:
-   - Build command: `npm run build`
+   - Build command: `bun run build`
    - Publish directory: `dist`
    - Click "Deploy site"
 
@@ -93,7 +93,7 @@ Vercel is the creator of Next.js and provides excellent support for Vite applica
    ```json
    {
      "scripts": {
-       "deploy": "npm run build && gh-pages -d dist"
+       "deploy": "bun run build && gh-pages -d dist"
      }
    }
    ```
@@ -101,13 +101,13 @@ Vercel is the creator of Next.js and provides excellent support for Vite applica
 3. **Install gh-pages**:
 
    ```bash
-   npm install --save-dev gh-pages
+   bun install --save-dev gh-pages
    ```
 
 4. **Deploy**:
 
    ```bash
-   npm run deploy
+   bun run deploy
    ```
 
 5. **Configure GitHub**:
@@ -121,17 +121,17 @@ Vercel is the creator of Next.js and provides excellent support for Vite applica
 
 ```dockerfile
 # Build stage
-FROM node:18-alpine as builder
+FROM oven/bun:1.4.5-alpine AS builder
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY bun.lock package.json ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npm run build
+RUN bun run build
 
 # Production stage
-FROM node:18-alpine
+FROM oven/bun:1.4.5-alpine
 WORKDIR /app
-RUN npm install -g http-server
+RUN bun add -g http-server
 COPY --from=builder /app/dist ./dist
 EXPOSE 3000
 CMD ["http-server", "dist", "-p", "3000"]
@@ -151,7 +151,7 @@ docker run -p 3000:3000 -e VITE_COINGECKO_API_KEY=your_key crypto-tracker
 1. **Build the application**:
 
    ```bash
-   npm run build
+   bun run build
    ```
 
 2. **Upload the `dist` folder** to your server
@@ -182,7 +182,7 @@ Before deploying:
 1. **Build analysis**:
 
    ```bash
-   npm run build
+   bun run build
    # Check the dist folder size
    ```
 
@@ -210,12 +210,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: '18'
-      - run: npm install
-      - run: npm run lint
-      - run: npm run build
+          bun-version: '1.4.5'
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run build
       - name: Deploy to Vercel
         uses: amondnet/vercel-action@v20
         with:
@@ -245,9 +245,9 @@ jobs:
 
 ```bash
 # Clean install
-rm -rf node_modules package-lock.json
-npm install
-npm run build
+rm -rf node_modules bun.lock
+bun install
+bun run build
 ```
 
 ### 404 errors on routes
@@ -292,7 +292,7 @@ For deployment issues:
 1. Check the platform's documentation
 2. Open an issue on GitHub
 3. Check browser console for errors
-4. Use `npm run build` locally to verify
+4. Use `bun run build` locally to verify
 
 ---
 

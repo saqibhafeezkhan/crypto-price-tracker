@@ -31,7 +31,7 @@ A modern, responsive web application for markets, DEX liquidity, protocol econom
 ## 📋 Prerequisites
 
 - Node.js 18 or higher
-- npm or yarn package manager
+- Bun package manager
 - A CoinGecko API key (get it for free at [coingecko.com](https://www.coingecko.com/en/api))
 
 ## 🔧 Installation
@@ -46,7 +46,7 @@ A modern, responsive web application for markets, DEX liquidity, protocol econom
 2. **Install dependencies**:
 
    ```bash
-   npm install
+   bun install
    ```
 
 3. **Set up environment variables**:
@@ -63,7 +63,7 @@ A modern, responsive web application for markets, DEX liquidity, protocol econom
 Run the development server:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 The application will be available at `http://localhost:5173`.
@@ -75,7 +75,7 @@ Market data is fetched straight from the browser, so there is no second process 
 Build for production:
 
 ```bash
-npm run build
+bun run build
 ```
 
 The optimized build files will be in the `dist` folder. They are plain static assets: any static host works, because the app talks to the providers directly from the browser.
@@ -85,19 +85,19 @@ The optimized build files will be in the `dist` folder. They are plain static as
 Check for code quality issues with [oxlint](https://oxc.rs/docs/guide/usage/linter):
 
 ```bash
-npm run lint
+bun run lint
 ```
 
 Format the codebase with [oxfmt](https://oxc.rs/docs/guide/usage/formatter):
 
 ```bash
-npm run format
+bun run format
 ```
 
 Check formatting without writing changes:
 
 ```bash
-npm run format:check
+bun run format:check
 ```
 
 ## 👀 Preview
@@ -105,7 +105,7 @@ npm run format:check
 Preview the production build locally:
 
 ```bash
-npm run preview
+bun run preview
 ```
 
 ## 📦 Deployment
@@ -121,7 +121,7 @@ npm run preview
 
 1. Push your code to GitHub
 2. Connect your repository to Netlify
-3. Set build command: `npm run build`
+3. Set build command: `bun run build`
 4. Set publish directory: `dist`
 5. Add environment variables in Netlify dashboard
 6. Deploy!
@@ -225,12 +225,12 @@ Token prices for the P/F column come from the app's existing top-100 coin datase
 
 ### Refresh and caching
 
-The browser never calls DefiLlama. `npm run refresh:defi` aggregates everything into static JSON under `public/data/defi/` (`summary.json` plus one file per chain), and the page reads those files with a five-minute client cache. The [refresh workflow](.github/workflows/defi-fundamentals.yml) runs hourly, commits the snapshot when it changed, and leaves the previous files in place if a run fails — the page then shows a "stale data" notice based on the snapshot timestamp. Change the cron entry (and `REFRESH_MINUTES` in the script) if you want a different cadence.
+The browser never calls DefiLlama. `bun run refresh:defi` aggregates everything into static JSON under `public/data/defi/` (`summary.json` plus one file per chain), and the page reads those files with a five-minute client cache. The [refresh workflow](.github/workflows/defi-fundamentals.yml) runs hourly, commits the snapshot when it changed, and leaves the previous files in place if a run fails — the page then shows a "stale data" notice based on the snapshot timestamp. Change the cron entry (and `REFRESH_MINUTES` in the script) if you want a different cadence.
 
 Run it manually with:
 
 ```bash
-npm run refresh:defi
+bun run refresh:defi
 ```
 
 Set an optional `DEFI_LLAMA_API_KEY` (no `VITE_` prefix; used by the job only) to route requests through DefiLlama's Pro host.
@@ -259,7 +259,7 @@ Set an optional `DEFI_LLAMA_API_KEY` (no `VITE_` prefix; used by the job only) t
 ### Tests
 
 ```bash
-npm test
+bun run test
 ```
 
 Covers the metric calculations (period changes, fees/TVL, P/F, annualization, divergence flags) and the chain-name mapping.
@@ -288,14 +288,14 @@ The RSS/Atom adapter is always on. Two optional adapters sit behind the same int
 
 ### Refresh and caching
 
-`npm run refresh:news` fetches all adapters in parallel, normalises every item to a common model, de-duplicates, tags, categorises, ranks and writes `public/data/news/latest.json`. The browser reads that static file (three-minute client cache) and never calls a publisher. The [refresh workflow](.github/workflows/crypto-news.yml) runs every 6 hours and commits the snapshot only when it changed. If every source fails, the job exits without overwriting the previous snapshot; the page shows a stale-data notice after 7 hours.
+`bun run refresh:news` fetches all adapters in parallel, normalises every item to a common model, de-duplicates, tags, categorises, ranks and writes `public/data/news/latest.json`. The browser reads that static file (three-minute client cache) and never calls a publisher. The [refresh workflow](.github/workflows/crypto-news.yml) runs every 6 hours and commits the snapshot only when it changed. If every source fails, the job exits without overwriting the previous snapshot; the page shows a stale-data notice after 7 hours.
 
 The job merges new items into the existing snapshot, keeps 7 days of stories (maximum 600) and prunes the rest, so the 1h/6h/24h/7d filters work offline from the browser's point of view. A manual **Refresh** button re-reads the snapshot and is rate-limited to once a minute; it does not trigger the scheduled job.
 
 Run it manually with:
 
 ```bash
-npm run refresh:news
+bun run refresh:news
 ```
 
 Set `CRYPTOPANIC_API_KEY`, `CRYPTOPANIC_API_PLAN` (`growth` by default) and/or `COINGECKO_API_KEY` to enable the optional adapters. They are job-only variables with no `VITE_` prefix, so they are never compiled into the bundle.
@@ -324,7 +324,7 @@ The list returns at most 20 stories and enforces a cap of 6 per publisher, so on
 - HTML is stripped from titles and summaries; entities are decoded; snippets are capped at 200 characters. No article body is fetched.
 - URLs drop tracking parameters (`utm_*`, `fbclid`, `gclid`, …), fragments, `www.` and trailing slashes before hashing, so a shared link and its RSS spelling collapse to one `id`.
 - De-duplication is exact canonical URL first, then a token-set title similarity of 0.72 or more between different outlets within 72 hours. The earliest item stays primary; `sourceCount` and `coverage` list every outlet.
-- Coins and chains come from `src/constants/topCoins.js` (generated from CoinGecko's top 100 by `npm run refresh:coins`) and `src/constants/dexChains.js`. Tickers that are ordinary words (`NEAR`, `ONE`, `LINK`, `TON`, …) only tag when written as `$NEAR` or as part of a multi-word name; single-word names that read as English need a capital letter. Tests cover the false-positive cases.
+- Coins and chains come from `src/constants/topCoins.js` (generated from CoinGecko's top 100 by `bun run refresh:coins`) and `src/constants/dexChains.js`. Tickers that are ordinary words (`NEAR`, `ONE`, `LINK`, `TON`, …) only tag when written as `$NEAR` or as part of a multi-word name; single-word names that read as English need a capital letter. Tests cover the false-positive cases.
 - Categories are keyword rules (Markets, DeFi, Regulation, Security/Hacks, Exchanges, NFTs/Gaming, Infrastructure/L2, Stablecoins, Other). No model calls.
 
 ### Known limitations
@@ -340,7 +340,7 @@ The list returns at most 20 stories and enforces a cap of 6 per publisher, so on
 
 ### Tests
 
-`npm test` covers URL canonicalisation and snippet cleanup, exact/near-title de-duplication, coin and chain tagging (including the false-positive set), and ranking (recency, coverage, tracked-asset boost, window filtering, the 6-per-source cap).
+`bun run test` covers URL canonicalisation and snippet cleanup, exact/near-title de-duplication, coin and chain tagging (including the false-positive set), and ranking (recency, coverage, tracked-asset boost, window filtering, the 6-per-source cap).
 
 ## 🤝 Contributing
 

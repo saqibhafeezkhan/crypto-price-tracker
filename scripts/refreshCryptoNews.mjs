@@ -2,7 +2,7 @@
 // Builds the Crypto News snapshot. Runs on a schedule (see
 // .github/workflows/crypto-news.yml); the browser only reads the static JSON.
 //
-// Refresh: `npm run refresh:news`
+// Refresh: `bun run refresh:news`
 // Output:  public/data/news/latest.json
 //
 // Pipeline: fetch adapters in parallel → normalize → dedupe → enrich → prune to

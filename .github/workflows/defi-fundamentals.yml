@@ -24,8 +24,14 @@ jobs:
         with:
           node-version: '20'
 
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - run: bun install --frozen-lockfile
+
       - name: Build snapshot
-        run: npm run refresh:defi
+        run: bun run refresh:defi
         env:
           # Optional: the free DefiLlama API needs no key. Set the repository
           # secret to route the job through the Pro host instead.

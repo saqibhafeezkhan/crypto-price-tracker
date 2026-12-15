@@ -29,7 +29,7 @@ We will acknowledge your report within 48 hours and work on a fix as soon as pos
 ### For Developers
 
 - Never commit `.env.local` or any sensitive files
-- Use `npm audit` regularly to check for vulnerabilities
+- Use `bun audit` regularly to check for vulnerabilities
 - Keep dependencies up to date
 - Review code before merging
 

@@ -38,10 +38,10 @@ Be respectful and inclusive. Treat all contributors with courtesy.
    - Keep commits atomic and logical
 4. **Test your changes**:
    ```bash
-   npm run dev
-   npm run lint
-   npm run format:check
-   npm run build
+   bun run dev
+   bun run lint
+   bun run format:check
+   bun run build
    ```
 5. **Push to your fork**:
    ```bash
@@ -56,8 +56,8 @@ Be respectful and inclusive. Treat all contributors with courtesy.
 ## 🎨 Code Style
 
 - Use ES6+ syntax
-- Follow the oxlint rules (`npm run lint`)
-- Format code with oxfmt (`npm run format`)
+- Follow the oxlint rules (`bun run lint`)
+- Format code with oxfmt (`bun run format`)
 - Use meaningful variable and function names
 - Add comments for complex logic
 - Keep components small and focused
@@ -97,22 +97,22 @@ feat: add multiple currency support to price display
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Run dev server
-npm run dev
+bun run dev
 
 # Run linter
-npm run lint
+bun run lint
 
 # Format code
-npm run format
+bun run format
 
 # Build for production
-npm run build
+bun run build
 
 # Preview production build
-npm run preview
+bun run preview
 ```
 
 ## 📚 Project Structure
